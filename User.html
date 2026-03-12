@@ -659,10 +659,10 @@
         }
 
         function getStores() {
-            let stores = JSON.parse(localStorage.getItem('localintegratedstores_stores')) || [];
+            const stores = JSON.parse(localStorage.getItem('localintegratedstores_stores')) || [];
             
             if (stores.length === 0) {
-                const sampleStores = [
+                return [
                     {
                         ownerId: 'demo1',
                         ownerName: 'JOMEL Store',
@@ -695,8 +695,6 @@
                         createdAt: new Date().toISOString()
                     }
                 ];
-                stores = sampleStores;
-                localStorage.setItem('localintegratedstores_stores', JSON.stringify(stores));
             }
             
             return stores;
