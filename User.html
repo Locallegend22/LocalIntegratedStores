@@ -659,7 +659,47 @@
         }
 
         function getStores() {
-            return JSON.parse(localStorage.getItem('localintegratedstores_stores')) || [];
+            let stores = JSON.parse(localStorage.getItem('localintegratedstores_stores')) || [];
+            
+            if (stores.length === 0) {
+                const sampleStores = [
+                    {
+                        ownerId: 'demo1',
+                        ownerName: 'JOMEL Store',
+                        name: 'JOMEL Motor Parts',
+                        description: 'Quality motor parts and accessories',
+                        phone: '09123456789',
+                        email: 'jomel@example.com',
+                        address: 'Davao City, Philippines',
+                        logo: '',
+                        products: [
+                            { id: 1, name: 'Brake Pads', price: 850, description: 'High quality brake pads', images: ['https://via.placeholder.com/300x200?text=Brake+Pads1', 'https://via.placeholder.com/300x200?text=Brake+Pads2'] },
+                            { id: 2, name: 'Oil Filter', price: 250, description: 'Original oil filter', images: ['https://via.placeholder.com/300x200?text=Oil+Filter1', 'https://via.placeholder.com/300x200?text=Oil+Filter2'] },
+                            { id: 3, name: 'Spark Plugs', price: 150, description: 'Iridium spark plugs (4pcs)', images: ['https://via.placeholder.com/300x200?text=Spark+Plugs1', 'https://via.placeholder.com/300x200?text=Spark+Plugs2'] }
+                        ],
+                        createdAt: new Date().toISOString()
+                    },
+                    {
+                        ownerId: 'demo2',
+                        ownerName: 'Mike Store',
+                        name: 'Mike Auto Parts',
+                        description: 'Best prices for auto parts',
+                        phone: '09876543210',
+                        email: 'mike@example.com',
+                        address: 'Cebu City, Philippines',
+                        logo: '',
+                        products: [
+                            { id: 4, name: 'Brake Pads', price: 750, description: 'Affordable brake pads', images: ['https://via.placeholder.com/300x200?text=Brake+Pads+cheap1', 'https://via.placeholder.com/300x200?text=Brake+Pads+cheap2'] },
+                            { id: 5, name: 'Air Filter', price: 350, description: 'Premium air filter', images: ['https://via.placeholder.com/300x200?text=Air+Filter1', 'https://via.placeholder.com/300x200?text=Air+Filter2'] }
+                        ],
+                        createdAt: new Date().toISOString()
+                    }
+                ];
+                stores = sampleStores;
+                localStorage.setItem('localintegratedstores_stores', JSON.stringify(stores));
+            }
+            
+            return stores;
         }
 
         function init() {
