@@ -499,9 +499,9 @@
             showToast('Registration successful!');
 
             if (role === 'seller') {
-                window.location.href = 'seller.html';
+                window.location.href = 'Seller.html';
             } else {
-                window.location.href = 'user.html';
+                window.location.href = 'User.html';
             }
         }
 
@@ -520,7 +520,7 @@
                 if (username.toLowerCase() === 'admin' && password === 'Admin') {
                     localStorage.setItem('localintegratedstores_logged_in', 'admin');
                     showToast('Welcome, Admin!');
-                    window.location.href = 'admin.html';
+                    window.location.href = 'Admin.html';
                     return;
                 } else {
                     showToast('Invalid admin credentials', true);
@@ -562,9 +562,9 @@
             showToast('Welcome back, ' + user.firstName + '!');
 
             if (targetType === 'seller') {
-                window.location.href = 'seller.html';
+                window.location.href = 'Seller.html';
             } else {
-                window.location.href = 'user.html';
+                window.location.href = 'User.html';
             }
         }
 
@@ -701,9 +701,9 @@
             
             if (loggedIn && userData) {
                 if (loggedIn === 'seller') {
-                    window.location.href = 'seller.html';
+                    window.location.href = 'Seller.html';
                 } else {
-                    window.location.href = 'user.html';
+                    window.location.href = 'User.html';
                 }
             }
         };
